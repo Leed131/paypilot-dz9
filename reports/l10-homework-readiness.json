@@ -1,5 +1,5 @@
 {
-  "status": "static_homework_alignment_prepared_chain_pending",
+  "status": "homework_evidence_complete",
   "base_commit": "165cc781fd460dd52121f66902698f04d738cf06",
   "target_repository": "Leed131/paypilot-dz9",
   "seven_recommendation_sections": true,
@@ -14,8 +14,9 @@
   },
   "offline_stub_integration_tests": 3,
   "offline_stub_outputs_are_model_measurements": false,
-  "real_clean_clone_chain_ready": false,
+  "real_clean_clone_chain_ready": true,
   "full_live_bank_gate_measured": false,
   "remaining_required_check": "Run the exact Docker calibration command on a clean Mac clone:150 local calls; preserve its new report and journal.",
-  "optional_4b_comparison_required": false
+  "optional_4b_comparison_required": false,
+  "chain_ready_proof": "reports/l10-chain-ready-check.json"
 }

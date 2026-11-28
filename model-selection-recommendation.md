@@ -61,7 +61,7 @@ Mac M1 Max/32 GB, Ollama 0.40.16. Проба LB-11: schema 3/3, без format 3/
 
 Дайджест: `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. Перекалибровать при изменении тега/дайджеста, режима, format, температуры, рубрики или мажорной версии промпта агента. Облачные/локальные отчёты и журналы размещаются рядом: `evals/reports/`.
 
-**Chain-ready: PENDING**, чистый клон ещё не проверен. Требуется 150 вызовов, `reports/calibration-l09_labels-*.json`, поле `judge_model`:
+**Chain-ready: PASSED.** Чистый клон: 150 локальных оценок, `judge_model` заполнен; [доказ](reports/l10-chain-ready-check.json). Команда:
 
 ```sh
 JUDGE_MODEL=ollama:qwen2.5:7b docker compose run --rm --entrypoint python eval tools/calibrate_run.py l09_labels
