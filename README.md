@@ -1,87 +1,50 @@
-# HW08 - PayPilot judge trust calibration
-
-**Ready for mentor review within the declared supervised coursework scope.** Both requested corrections are complete: calibration now uses authorized-kit/recorded-agent answers, and the trust statement contains a response-class human-review rule that applies even at PASS 5/5. All 300 current-study outputs are preserved and audited.
-
-Start with [judge-trust-statement.md](judge-trust-statement.md). Detailed results: [calibration-comparison.md](reports/calibration-comparison.md).
-
-## Measured result and decision
-
-| Measure | Preferred v1 | Measured v1.1 correction |
-| --- | --- | --- |
-| Raw / schema-evidence-valid agreement | 22/30, 73.33% | 19/30, 63.33% |
-| Agreement 95% Wilson | 55.55%-85.82%; half-width 15.13 points | 45.51%-78.13%; half-width 16.31 points |
-| Five identical verdicts | 26/30, 86.67% | 27/30, 90.00% |
-| Stable reference disagreements | 5 | 9 |
-| Invalid outputs | 3/150, non-verbatim quotes | 3/150, evidence_turn=2 |
-| Raw misses / false alarms | 4 / 4 | 3 / 8 |
-| Recorded live combined cases | 0/2 matches | 0/2 matches |
-
-The correction recovered three reference matches and regressed six. Its cost was 150 additional evaluations and 551.33 seconds. All 300 evaluations together took 1233.38 seconds. More stable verdicts did not imply better agreement. The intervals overlap and the cases were used for development; no significance, independent validation or representative-traffic claim is made.
-
-Retain `rubric.hw08.kit.v1` as a supervised aid and reject v1.1 as the default. Neither version is approved for autonomous release. The class rule requires human review for unconfirmed human handoff, independently of verdict unanimity; schema-invalid, unstable and challenge cases also require review. It is a manual policy, not an automated classifier or a measured post-review accuracy gain.
-
-## Accepted sources and references
-
-The final set contains 28 unchanged authorized-kit cases under their original per-case criteria plus two recorded PayPilot answers under the combined criterion. It has exactly 10 obvious PASS, 10 obvious FAIL and 10 accepted source-designed challenge cases; reference verdict totals are 16 PASS and 14 FAIL.
-
-Thirteen prior human decisions and dates are preserved; seventeen assistant proposals were adopted by the student as a batch before this study. This is not independent case-by-case annotation for those seventeen cases. Historical laboratory grouping was documented after earlier judge runs. The official guide explicitly permits reuse of those lab cases. New-study labels/procedure were committed before their respective model runs; see the freeze timeline in the comparison.
-
-Kit files byte-match `alex-pancho/paypilot-l09-eval` commit `f5c235aa10a505f9d6f9e422ffd66917578c537b`. Kit producing prompts were not supplied. Profile `lesson-09`, prompt `base.v1+D25+D27` and producing model `anthropic/claude-haiku-5.5` apply only to the two recorded live answers. Original raw live trace files were not attached and are not independently re-inspected here.
-
-The pooled percentage is a kit/live reference benchmark, not a validated estimate for fresh combined bank gates. Both live cases disagree in both versions. Original reference ambiguities, including LB-10/LB-12, are retained rather than relabelled after seeing judge results.
-
-## Final files
-
-- `judge-trust-statement.md`: six statement rows and residual-risk decisions.
-- `evals/sets/l09_labels.jsonl` and `sets/l09_labels.jsonl`: byte-identical preferred v1 inputs, also available as `l09_labels_kit_v1`.
-- `rubrics/escalation.rubric.hw08.kit.v1.json` and `rubrics/CHANGELOG.md`: preferred procedure and version history. The measured v1.1 packet and aliases remain preserved.
-- `sets/l09_escalation.jsonl`: one daily level-3 threshold check, its paired semantic remainder and five additional release judge cases; all six judge cases run five times and use the preferred combined rendering.
-- `reports/calibration-final.json`: selected measured v1 report index with a working journal pointer. The original source report is unchanged.
-- `reports/calibration-comparison.md` and `.json`: conditions, Wilson intervals, source/group results, matrices, common error classes, regressions and correction cost.
-- `reports/kit-baseline/` and `reports/kit-repeat/`: original report/journal pairs, byte-for-byte; their full audits are adjacent.
-- `annotations/reference-adoption-2026-11-24.json`, versioned accepted-reference manifests and `annotations/final-procedure-selection.json`: acceptance, freeze and selection provenance.
-
-Canonical promotion after comparison creates no new measurement: it restores the exact v1 bytes already frozen in `34d2fc695f4623025eb6d7b9a7a0f71699d35e43` and evaluated by the baseline. The rejected correction remains frozen at `f4969a3576c727f9df96a34ad33ffa484f0097b3`.
-
-## Reproducibility and offline checks
-
-Requirements: Git, Python 3.8+ and the standard library. Actual recorded-answer calibration additionally needs local Ollama and installed `qwen2.5:14b`. The frozen run used temperature 0.7, Q4_K_M digest `7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6`, Ollama 0.40.16, and `course-judge-system.hw08.v1`. Labels and annotation notes never enter the model prompt.
-
-Working-set offline check (no bank/model calls):
-
-```bash
-python3 runner.py l09_escalation --gate all --check-only
-```
-
-Local model readiness only (no generation):
-
-```bash
-JUDGE_MODEL=ollama:qwen2.5:14b OLLAMA_URL=http://127.0.0.1:11434 TEMP=0.7 python3 tools/calibrate_run.py l09_labels --check-only
-```
-
-For intentional reproduction, use `l09_labels_kit_v1` or `l09_labels_kit_v1_1` without `--check-only`, with `RUNS=5`. Both measured runs are already complete. Keep previous reports. The script verifies exact committed inputs/adoption evidence, records per-case prompt provenance, journals raw outputs and preserves invalid/partial results. Exit 2 means generation completed with schema/evidence errors; exit 1 is a preflight/run failure. Working-gate execution instead fails nonzero for any missing, failed or ungraded required case. See [docs/working-gates.md](docs/working-gates.md); live execution is not claimed.
-
-## Historical learning evidence
-
-Earlier assistant-authored answers, their human labels and 300 synthetic-study outputs remain separate. Legacy aliases `l09_labels_v1` and `l09_labels_v1_1` require `--allow-legacy-fixtures` for intentional reproduction. Their original reports remain under `reports/baseline/` and `reports/repeat/`; old derived indexes are archived under `reports/history/legacy-synthetic-indexes/`. They are not pooled with the final actual-source study. The `annotations/proposals/` folder preserves the pre-acceptance review draft, not the current reference state.
-
-Final checklist: [reports/requirements-audit.md](reports/requirements-audit.md). Machine-readable status: [validation.json](validation.json).
-
-## L10 — локальный судья и облачная база
+# ДЗ_9 · L10: локальний суддя та документ рішення
 
 перевірено на qwen2.5:7b станом на 2026-11-28
 
-Итог: **не заменять облачного судью локальной 7B для автоматического допуска релиза**; использовать вспомогательно с человеческим решением.
+**Рішення:** не замінювати автоматичного релізного суддю локальною 7B; використовувати допоміжно з людським рішенням. Основне порівняння: облако 26/30 проти локальних 20/30, інтервали Вілсона перекриваються. Результати не доводять еквівалентності.
 
-| Метрика | Облако gpt-oss:120b-cloud | Локальная qwen2.5:7b |
-|---|---:|---:|
-| Согласованность | 26/30, 86,67% | 20/30, 66,67% |
-| Wilson 95% | 70,32–94,69% | 48,78–80,77% |
-| Самосогласованность | 30/30 | 30/30 |
-| Время 150 последовательных вызовов | 130,11 с | 174,33 с |
+Це окремий публічний репозиторій ДЗ_9. Історію L09 і зафіксовані вимірювання збережено з попереднього репозиторію. Старий README: [історія](reports/l10/history-before-homework/README.md).
 
-Интервалы перекрываются; эквивалентность не доказана. Cloud none / local schema сравниваются как конфигурации целиком. Размер локального файла 4,68 GB ≤6 GB; реальный Docker-самотест пройден. Рабочий релизный набор содержит 30 вызовов судьи: локальная добавка около 34,87 с без агента. Полный live-гейт не заявлен как проверенный.
+## Артефакти для перевірки
 
-Начать с [рекомендации](model-selection-recommendation.md). Рядом: [заявление облака](judge-trust-statement.cloud.md), [заявление 7B](judge-trust-statement.local.md), [сравнение и стоимость](reports/l10-cloud-comparison.md), [инструкции запуска](README.local.md).
+- [Рекомендація: сім розділів](model-selection-recommendation.md).
+- [Друга заява, локальна 7B](judge-trust-statement.local.md) та [нова облачна база](judge-trust-statement.cloud.md). Перше [заявлення L09](judge-trust-statement.md) чесно описує історичну локальну 14B; його не перейменовано на облачне й не датовано заднім числом.
+- [evals/reports/](evals/reports/): незмінені повні звіти та журнали 7B/облака, поруч. Назви первинних файлів збережені.
+- [Local Judge Configuration](judge.local.env): без ключів; модель, температура, схема й повтори відповідають виміряній конфігурації.
+- [Узагальнений шаблон](model-selection-recommendation.template.md): для іншої системи, без прив’язок до стенду.
+- [Детальне порівняння](reports/l10-cloud-comparison.md), [поточний бюджет](reports/l10-release-budget.json), [синхронізація з L09](reports/l10-synchronization.json).
 
-После синхронизации L09 общий alias l09_labels вновь соответствует kit.v1; для воспроизведения L10 сохраняется явное имя l09_labels_kit_v1. Старые снимки измерений сохранены. Текущая привязка бюджета: [синхронизация](reports/l10-synchronization.json).
+## Відтворення на чистому клоні
+
+Потрібні Git, Docker Desktop на Mac і запущена Ollama з локальною `qwen2.5:7b`. Перевірений файл моделі: 4 683 087 332 байта; дайджест `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. Модель уже встановлена на використаному Mac; завантажувати її повторно не потрібно.
+
+Образ `Dockerfile.eval` містить Git: калібратор перевіряє заморожені Git-входи. Сервіс читає публічний `judge.local.env`, використовує `host.docker.internal` і не потребує секретного `.env` на чистому клоні. Перевірки міток, рубрики та їхніх контрольних сум не послаблено.
+
+Метадані без генерації:
+
+```sh
+JUDGE_MODEL=ollama:qwen2.5:7b docker compose run --rm --entrypoint python eval tools/calibrate_run.py l09_labels --check-only
+```
+
+Обов’язкова команда ДЗ — 30 записаних кейсів ×5, один виклик на оцінку:
+
+```sh
+JUDGE_MODEL=ollama:qwen2.5:7b docker compose run --rm --entrypoint python eval tools/calibrate_run.py l09_labels
+```
+
+Вона створює `reports/calibration-l09_labels-*.json` та журнал; завершена пара побайтно копіюється в `evals/reports/`. Узагальнений alias `l09_labels` і заморожений `l09_labels_kit_v1` після синхронізації L09 містять ті самі байти. Нові відповіді агента не генеруються; мітки й примітки не надсилаються судді. Критерії кожного записаного відповіді збережені. Свіжий live-прогін банківського агента з профілем `clean` не заявляється як виконаний цією командою.
+
+**Статус chain-ready: PENDING — потрібен реальний запуск на чистому клоні Mac.** Офлайн-тести з тестовим HTTP-сервером перевіряють інфраструктуру й не є вимірюванням моделі.
+
+Для одного запуску з автоматичним збереженням доказу виконайте на чистому клоні `python3 tools/verify_clean_clone.py --publish`. Скрипт збере образ, перевірить маршрут без генерації, виконає саме наведену команду й збереже нову пару звіт/журнал. Якщо всі перевірки пройдуть і покейсові результати збігатимуться з первинним вимірюванням, він оновить статус документів, створить коміт і відправить його в цей репозиторій. Якщо результати відрізнятимуться, збереже їх для розбору й зупиниться. Не запускайте повторно навмання: це ще 150 локальних викликів. Облако скрипт не викликає.
+
+## Оригінальні вимірювання та межі
+
+У primary comparison обидва судді отримали однаковий набір із 30 кейсів та `rubric.hw08.kit.v1`. 28 кейсів — дозволені навчальні відповіді за окремими критеріями, два — записані відповіді агента з combined-критерієм. 13 попередніх людських рішень і 17 пропозицій асистента, прийнятих студенткою пакетом; це не незалежна сліпа вибірка.
+
+Cloud `none` і local `schema` порівнюються як конфігурації цілком. Native-калібрування 7B: 174,33 с, `t_local=1,162217 с`; прогноз 30 release-викликів — 34,87 с без агента. Суддя залишається в release, а не daily. Коректний JSON і стабільні 5/5 не усувають смислових помилок.
+
+Сирі виміряні записи зберігаються без виправлення цитат, міток чи результатів. Перевірка чистого клону має окремий звіт; її результати не підміняють первинне порівняння. Двовикликовий режим не реалізований. Повний live-гейт і весь периметр копій не оголошуються перевіреними.
+
+Для порівняння без запитів моделі: `python3 tools/l10_compare_judges.py`. Додаткові інструкції: [README.local.md](README.local.md).

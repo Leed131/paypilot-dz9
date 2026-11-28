@@ -1,0 +1,4 @@
+# Runtime sources, reports and Git objects are bind-mounted from the clone.
+**
+!Dockerfile.eval
+!.dockerignore

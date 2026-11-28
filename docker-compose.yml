@@ -1,0 +1,15 @@
+services:
+  eval:
+    build:
+      context: .
+      dockerfile: Dockerfile.eval
+    working_dir: /work
+    env_file:
+      - judge.local.env
+    environment:
+      JUDGE_MODEL: ${JUDGE_MODEL:-ollama:qwen2.5:7b}
+      OLLAMA_URL: http://host.docker.internal:11434
+    volumes:
+      - .:/work
+    entrypoint: ["python"]
+    command: ["tools/calibrate_run.py", "l09_labels", "--check-only"]

@@ -1,0 +1,21 @@
+{
+  "status": "static_homework_alignment_prepared_chain_pending",
+  "base_commit": "165cc781fd460dd52121f66902698f04d738cf06",
+  "target_repository": "Leed131/paypilot-dz9",
+  "seven_recommendation_sections": true,
+  "generalized_template_exact_filename": "model-selection-recommendation.template.md",
+  "cloud_and_local_reports_next_to_each_other": "evals/reports/",
+  "frozen_set_sha256": "dd685f9722b0159230822dadc4e3d169aa9690e7eb758f466303645df99fbf8f",
+  "rubric_sha256": "d53d52e8dc2e5626bd4ea995c8835fd22dc80aa94025cd0702fec07424679d39",
+  "historical_primary_agreement": {
+    "cloud": 26,
+    "local": 20,
+    "cases": 30
+  },
+  "offline_stub_integration_tests": 3,
+  "offline_stub_outputs_are_model_measurements": false,
+  "real_clean_clone_chain_ready": false,
+  "full_live_bank_gate_measured": false,
+  "remaining_required_check": "Run the exact Docker calibration command on a clean Mac clone:150 local calls; preserve its new report and journal.",
+  "optional_4b_comparison_required": false
+}

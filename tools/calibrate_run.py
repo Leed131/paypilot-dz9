@@ -499,6 +499,13 @@ def main():
                             else "completed")
         report["finished_at"] = utc_now()
         save_report(report_path, report)
+        # Keep the homework report/journal pair next to the cloud baseline.
+        delivery = ROOT / "evals" / "reports"
+        delivery.mkdir(parents=True, exist_ok=True)
+        for source in (report_path, journal_path):
+            target = delivery / source.name
+            with target.open("xb") as out:
+                out.write(source.read_bytes())
         print("Report: " + str(report_path))
         print(json.dumps({k: report[k] for k in ("status", "agreement", "evidence_valid_agreement", "self_consistency", "confusion_matrix")}, indent=2))
         return 2 if report["invalid_evaluation_count"] else 0
