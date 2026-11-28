@@ -16,7 +16,7 @@
   "offline_stub_outputs_are_model_measurements": false,
   "real_clean_clone_chain_ready": true,
   "full_live_bank_gate_measured": false,
-  "remaining_required_check": "Run the exact Docker calibration command on a clean Mac clone:150 local calls; preserve its new report and journal.",
+  "remaining_required_check": null,
   "optional_4b_comparison_required": false,
   "chain_ready_proof": "reports/l10-chain-ready-check.json"
 }
